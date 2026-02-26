@@ -70,7 +70,6 @@ void menuSuma() {
 		switch (opcion1) {
 
 		case 1:
-			// Liberar memoria previa si existía
 			if (estructuraDefinida) {
 				for (int i = 0; i < filas; i++) {
 					delete[] A[i];
@@ -197,7 +196,6 @@ void menuSuma() {
 
 	} while (opcion1 != 6);
 
-	// Liberar memoria al salir
 	if (estructuraDefinida) {
 		for (int i = 0; i < filas; i++) {
 			delete[] A[i];
@@ -238,7 +236,6 @@ void menuResta() {
 		switch (opcion1) {
 
 		case 1:
-			// Liberar memoria si ya existía una estructura previa
 			if (estructuraDefinida) {
 				for (int i = 0; i < filas; i++) {
 					delete[] A[i];
@@ -365,7 +362,6 @@ void menuResta() {
 
 	} while (opcion1 != 5);
 
-	// Liberar memoria al salir del menu
 	if (estructuraDefinida) {
 		for (int i = 0; i < filas; i++) {
 			delete[] A[i];
@@ -408,7 +404,6 @@ void menuMultiplicacion() {
 
 		case 1:
 
-			// Liberar memoria previa si existía
 			if (estructuraDefinida) {
 				for (int i = 0; i < filasA; i++)
 					delete[] A[i];
@@ -434,7 +429,7 @@ void menuMultiplicacion() {
 			cout << "Columnas B: ";
 			cin >> columnasB;
 
-			// Validación matemática
+
 			if (columnasA != filasB) {
 				cout << "ERROR: No se pueden multiplicar." << endl;
 				cout << "Columnas de A deben ser iguales a Filas de B." << endl;
@@ -442,7 +437,6 @@ void menuMultiplicacion() {
 				break;
 			}
 
-			// Reserva dinámica
 			A = new int* [filasA];
 			for (int i = 0; i < filasA; i++)
 				A[i] = new int[columnasA];
@@ -497,12 +491,10 @@ void menuMultiplicacion() {
 				break;
 			}
 
-			// Inicializar matriz resultado en 0
 			for (int i = 0; i < filasA; i++)
 				for (int j = 0; j < columnasB; j++)
 					C[i][j] = 0;
 
-			// Algoritmo clásico de multiplicación
 			for (int i = 0; i < filasA; i++)
 				for (int j = 0; j < columnasB; j++)
 					for (int k = 0; k < columnasA; k++)
@@ -555,7 +547,6 @@ void menuMultiplicacion() {
 
 	} while (opcion1 != 5);
 
-	// Liberar memoria al salir
 	if (estructuraDefinida) {
 
 		for (int i = 0; i < filasA; i++)
